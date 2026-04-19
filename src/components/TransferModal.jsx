@@ -1,6 +1,6 @@
 // components/TransferModal.jsx
 import React, { useState } from 'react';
-import { formatNumber, isCardExpired } from '../utils/helpers';
+import { formatNumber, isCardExpired } from '../utils/helpers.js';
 
 const TransferModal = ({ currentUser, database, onClose, onTransferComplete }) => {
   // États du formulaire

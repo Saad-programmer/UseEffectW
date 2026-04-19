@@ -1,7 +1,7 @@
 // components/Dashboard.jsx
 import React, { useState } from 'react';
-import TransferModal from './TransferModal';
-import { formatNumber, isCardExpired } from '../utils/helpers';
+import TransferModal from './TransferModal.jsx';
+import { formatNumber, isCardExpired } from '../utils/helpers.js';
 
 const Dashboard = ({ userData, database, onUpdateUser }) => {
   // États principaux

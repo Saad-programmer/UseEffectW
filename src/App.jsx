@@ -1,8 +1,8 @@
 // App.jsx
 import React, { useState } from 'react';
-import Login from './components/Login';
-import Dashboard from './components/Dashboard';
-import { database as initialDatabase } from './database';
+import Login from './components/Login.jsx';
+import Dashboard from './components/Dashboard.jsx';
+import { database as initialDatabase } from './database.js';
 import './App.css';
 
 function App() {
