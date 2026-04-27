@@ -1,24 +1,29 @@
 // components/Login.jsx
 import React, { useState } from 'react';
-import Header from "./Header.jsx";
-import Footer from "./Footer.jsx";
-import findUserByMail from '../database.js';
+import Header from './Header';
+import Footer from './Footer';
+import findUserByMail from '../database';
 
 const Login = ({ onLogin }) => {
-  // États pour le formulaire
+  // etats pour le formulaire
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
 
-  // Gestionnaire de soumission
+  // Gestionnaire de soumission du formulaire
   const handleSubmit = (e) => {
     e.preventDefault();
     
+    console.log("Tentative de connexion avec:", email);
+    
+    // Chercher l'utilisateur dans la base
     const user = findUserByMail(email, password);
     
     if (user) {
+      console.log("Connexion reussie pour:", user.name);
       onLogin(user);
     } else {
+      console.log("echec de connexion");
       setError('Email ou mot de passe incorrect');
     }
   };
@@ -30,7 +35,7 @@ const Login = ({ onLogin }) => {
         <div className="hero-content">
           <h1>Connexion</h1>
           <p>
-            Accédez à votre E-Wallet en toute sécurité et gérez vos transactions en toute confiance.
+            Accedez à votre E-Wallet en toute securite et gerez vos transactions.
           </p>
           <form className="login-form" onSubmit={handleSubmit}>
             <div className="input-group">
@@ -51,7 +56,11 @@ const Login = ({ onLogin }) => {
                 required
               />
             </div>
-            {error && <div className="error-message" style={{color: 'red', marginBottom: '15px'}}>{error}</div>}
+            {error && (
+              <div className="error-message" style={{color: 'red', marginBottom: '15px'}}>
+                {error}
+              </div>
+            )}
             <button type="submit" className="btn btn-primary">
               Se connecter
             </button>

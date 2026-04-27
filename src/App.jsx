@@ -1,35 +1,56 @@
 // App.jsx
-import React, { useState } from 'react';
-import Login from './components/Login.jsx';
-import Dashboard from './components/Dashboard.jsx';
-import { database as initialDatabase } from './database.js';
+import React, { useState, useEffect } from 'react';
+import Login from './components/Login';
+import Dashboard from './components/Dashboard';
+import { database as initialDatabase } from './database';
 import './App.css';
 
 function App() {
-  // États principaux
+  // etats principaux
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [currentUser, setCurrentUser] = useState(null);
   const [database, setDatabase] = useState(initialDatabase);
 
+  // useEffect pour verifier la session au chargement de l'app
+  useEffect(() => {
+    console.log("App chargee - Verification de session");
+    
+    // Recuperer l'email de l'utilisateur dans sessionStorage
+    const savedEmail = sessionStorage.getItem("SignUser");
+    
+    if (savedEmail) {
+      // Chercher l'utilisateur dans la base de donnees
+      const user = database.users.find(u => u.email === savedEmail);
+      if (user) {
+        setCurrentUser(user);
+        setIsLoggedIn(true);
+        console.log("Utilisateur reconnecte:", user.name);
+      }
+    }
+  }, []); // Tableau vide = execute une seule fois au montage
+
   // Fonction de connexion
   const handleLogin = (user) => {
+    console.log("Connexion de:", user.name);
     setCurrentUser(user);
     setIsLoggedIn(true);
     sessionStorage.setItem("SignUser", user.email);
   };
 
-  // Fonction de déconnexion
+  // Fonction de deconnexion
   const handleLogout = () => {
+    console.log("Deconnexion");
     setIsLoggedIn(false);
     setCurrentUser(null);
     sessionStorage.removeItem("SignUser");
   };
 
-  // Fonction de mise à jour utilisateur
+  // Fonction de mise a jour utilisateur (après transfert)
   const handleUpdateUser = (updatedUser) => {
+    console.log("Mise a jour utilisateur:", updatedUser.name);
     setCurrentUser(updatedUser);
     
-    // Mettre à jour la base de données
+    // Mettre a jour la base de donnees
     const updatedDatabase = { ...database };
     const userIndex = updatedDatabase.users.findIndex(u => u.id === updatedUser.id);
     if (userIndex !== -1) {
@@ -39,17 +60,7 @@ function App() {
     }
   };
 
-  // Vérifier la session au premier chargement
-  const savedEmail = sessionStorage.getItem("SignUser");
-  if (!isLoggedIn && savedEmail) {
-    const user = database.users.find(u => u.email === savedEmail);
-    if (user) {
-      setIsLoggedIn(true);
-      setCurrentUser(user);
-    }
-  }
-
-  // Rendu conditionnel
+  // Affichage conditionnel
   if (!isLoggedIn) {
     return <Login onLogin={handleLogin} />;
   }
@@ -71,7 +82,7 @@ function App() {
           zIndex: 1000
         }}
       >
-        Déconnexion
+        Deconnexion
       </button>
       <Dashboard 
         userData={currentUser}
